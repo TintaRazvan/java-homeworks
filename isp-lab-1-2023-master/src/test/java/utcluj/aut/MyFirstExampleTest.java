@@ -25,6 +25,7 @@ public class MyFirstExampleTest {
         assertEquals(-1, MyFirstExample.multiply(-1, 1));
         assertEquals(2, MyFirstExample.multiply(-1, -2));
     }
+    @Test
     public void testDivide() {
         assertEquals(3, MyFirstExample.multiply(15, 5));
         assertEquals(2.4, MyFirstExample.multiply(12, 5));
