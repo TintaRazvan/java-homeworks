@@ -33,6 +33,6 @@ public class   MyFirstExample {
         return a * b;
     }
 
- public static float divide(float a, float b) {return (float) a / b;}
+    public static float divide(float a, float b) {return (float) a / b;}
 
 }
