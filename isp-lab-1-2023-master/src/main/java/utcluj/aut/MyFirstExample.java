@@ -6,7 +6,7 @@ import java.util.Scanner;
  * MyFirstExample class is a simple class that demonstrates the usage of Java.
  */
 
-public class MyFirstExample {
+public class   MyFirstExample {
     public static void main(String[] args) {
         System.out.println("Hello, World!");
         //read from console and print
@@ -16,6 +16,9 @@ public class MyFirstExample {
         int b = scanner.nextInt();
         System.out.println("Sum is: " + add(a, b));
         System.out.println("Difference is: " + subtract(a, b));
+        System.out.println("Product is: " + multiply(a, b));
+        System.out.println("Divide is: " + divide(a, b));
+
     }
 
     public static int add(int a, int b) {
@@ -29,5 +32,7 @@ public class MyFirstExample {
     public static int multiply(int a, int b) {
         return a * b;
     }
+
+ public static float divide(float a, float b) {return (float) a / b;}
 
 }
