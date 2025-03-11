@@ -1,5 +1,7 @@
 package utcluj.aut.lab2.exercises;
 
+import java.util.Scanner;
+
 /**
  * Class for finding palindromic numbers in a given range.
  * Students should implement all methods to pass the unit tests.
@@ -13,11 +15,11 @@ public class Ex2PalindromeFinder {
      * @return true if the number is palindromic, false otherwise
      */
     public boolean isPalindromic(int number) {
-        // TODO: Implement this method
-        // 1. Convert the number to a string
-        // 2. Check if the string reads the same forward and backward
-        // 3. Return the result
-        return false;
+        String string =number+"";
+        String reverseString = new StringBuilder(string).reverse().toString();
+        return string.equals(reverseString);
+
+
     }
 
     /**
@@ -29,20 +31,43 @@ public class Ex2PalindromeFinder {
      * @throws IllegalArgumentException if a > b
      */
     public int[] findPalindromes(int a, int b) {
-        // TODO: Implement this method
-        // 1. Validate that a <= b, throw IllegalArgumentException if not
-        // 2. Create an array to store palindromic numbers
-        // 3. Iterate through each number in the range [a, b]
-        // 4. Check if each number is palindromic, add to array if true
-        // 5. Return the array
-        return new int[0];
+        int[] PalindromCandidates=new int[b-a+1];
+        int count = 0;
+        for(int i=a;i<=b;i++){
+            if(isPalindromic(i)){
+                PalindromCandidates[count++]=i;
+            }
+        }
+        int[] Palindromes=new int[count];
+        for(int i=0;i<count;i++){
+            Palindromes[i]=PalindromCandidates[i];
+        }
+        return Palindromes;
+    }
+    private int[] readInterval(){
+        Scanner scanner = new Scanner(System.in);
+        int a,b;
+        boolean isAlessThanB=false;
+        do{
+            System.out.println("Enter a: ");
+            a=scanner.nextInt();
+            scanner.nextLine();
+            System.out.println("Enter b: ");
+            b=scanner.nextInt();
+            scanner.nextLine();
+            if(a<b){
+                isAlessThanB=true;
+            }else System.out.println("Invalid input");
+        }while(isAlessThanB);
+        return new int[]{a,b};
+
     }
 
     public static void main(String[] args) {
-        // TODO: Implement the main method
-        // 1. Create an instance of PalindromeFinder
-        // 2. Define a range of numbers to check for palindromes
-        // 3. Find palindromes in the defined range
-        // 4. Print the array of palindromes
+        Ex2PalindromeFinder finder=new Ex2PalindromeFinder();
+        int[] interval=finder.readInterval();
+        int[] palindromes=finder.findPalindromes(interval[0],interval[1]);
+        System.out.printf("There are %d palindromes\n", palindromes.length);
+        System.out.printf("There are %d intervals\n", interval.length);
     }
 }

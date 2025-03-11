@@ -13,11 +13,15 @@ public class Ex1ArrayAnalyzer {
      */
     public int[] generateArray() {
         // TODO: Implement this method
-        // 1. Generate a random size between 25 and 150
-        // 2. Create an array of that size
-        // 3. Fill the array with random integers between -100 and 100
-        // 4. Return the array
-        return null;
+        int min = 25;
+        int max = 150;
+        int rangeRandom = min + (int)(Math.random() * ((max - min) + 1));
+        int[] array = new int[rangeRandom];
+        for (int i = 0; i < array.length; i++) {
+            array[i] = -100 + (int)(Math.random() * (201));
+        }
+       return array;
+
     }
 
     /**
@@ -28,10 +32,12 @@ public class Ex1ArrayAnalyzer {
      */
     public double calculateAverage(int[] array) {
         // TODO: Implement this method
-        // 1. Calculate the sum of all elements in the array
-        // 2. Return the average (sum divided by length)
-        // 3. Handle edge case of empty array
-        return 0.0;
+        if( array.length==0 ) return 0;
+        int sum=0;
+        for(int i=0;i<array.length;i++) sum+=array[i];
+        return (double) sum/ array.length;
+
+
     }
 
     /**
@@ -43,18 +49,30 @@ public class Ex1ArrayAnalyzer {
      */
     public int[] countAboveBelowAverage(int[] array, double average) {
         // TODO: Implement this method
-        // 1. Count elements above the average
-        // 2. Count elements below the average
-        // 3. Return both counts as an array [countAbove, countBelow]
-        return null;
+        int countAbove=0, countBelow=0;
+        for(int i=0;i<array.length;i++) {
+            if(array[i]>average) countAbove++;
+            else if(array[i]<average) countBelow++;
+        }
+
+
+        return new int[]{countAbove, countBelow};
     }
 
     public static void main(String[] args) {
         // TODO: Implement the main method
-        // 1. Create an instance of ArrayAnalyzer
-        // 2. Generate a random array
-        // 3. Calculate the average of the array
-        // 4. Count elements above and below the average
-        // 5. Print the results
+
+        Ex1ArrayAnalyzer ex1ArrayAnalyzer = new Ex1ArrayAnalyzer();
+        int[] array = ex1ArrayAnalyzer.generateArray();
+        double average = ex1ArrayAnalyzer.calculateAverage(array);
+        int[] count = ex1ArrayAnalyzer.countAboveBelowAverage(array, average);
+        System.out.println("Generate array: ");
+        for(int i=0;i<array.length;i++) {
+            System.out.println("Average: "+" ");
+            System.out.println("Above average: "+count[0]);
+            System.out.println("Below average: "+count[1]);
+
+        }
+
     }
 }

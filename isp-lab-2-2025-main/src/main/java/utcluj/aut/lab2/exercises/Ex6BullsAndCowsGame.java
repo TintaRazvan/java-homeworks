@@ -1,5 +1,10 @@
 package utcluj.aut.lab2.exercises;
 
+import java.util.Random;
+import java.util.HashSet;
+import java.util.Set;
+import java.util.Scanner;
+
 /**
  * Class implementing the Bulls and Cows number guessing game.
  * Students should implement all methods to pass the unit tests.
@@ -29,11 +34,20 @@ public class Ex6BullsAndCowsGame {
      * @return a string representing the 4-digit number
      */
     public static String generateSecretNumber() {
-        // TODO: Implement this method
-        // 1. Generate 4 unique random digits (no repeats)
-        // 2. Concatenate them into a string
-        // 3. Return the string
-        return null;
+        Random random = new Random();
+        Set<Integer> digits = new HashSet<>();
+
+        while (digits.size() < 4) {
+            int digit = random.nextInt(10);
+            digits.add(digit);
+        }
+
+        StringBuilder secret = new StringBuilder();
+        for (int digit : digits) {
+            secret.append(digit);
+        }
+
+        return secret.toString();
     }
 
     /**
@@ -44,12 +58,38 @@ public class Ex6BullsAndCowsGame {
      * @throws IllegalArgumentException if the guess is invalid
      */
     public int[] evaluateGuess(String guess) {
-        // TODO: Implement this method
-        // 1. Validate the guess (4 digits, no repeats)
-        // 2. Count bulls (correct digit in correct position)
-        // 3. Count cows (correct digit in wrong position)
-        // 4. Return both counts as an array [bulls, cows]
-        return null;
+        if (guess.length() != 4 || !guess.matches("\\d{4}") || hasDuplicateDigits(guess)) {
+            throw new IllegalArgumentException("Invalid guess: must be a 4-digit number with no repeated digits.");
+        }
+
+        int bulls = 0;
+        int cows = 0;
+
+        for (int i = 0; i < 4; i++) {
+            if (guess.charAt(i) == secretNumber.charAt(i)) {
+                bulls++;
+            } else if (secretNumber.contains(String.valueOf(guess.charAt(i)))) {
+                cows++;
+            }
+        }
+
+        return new int[]{bulls, cows};
+    }
+
+    /**
+     * Helper method to check for duplicate digits in a string.
+     *
+     * @param guess the guess string
+     * @return true if duplicates exist, false otherwise
+     */
+    private boolean hasDuplicateDigits(String guess) {
+        Set<Character> set = new HashSet<>();
+        for (char c : guess.toCharArray()) {
+            if (!set.add(c)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**
@@ -59,24 +99,56 @@ public class Ex6BullsAndCowsGame {
      * @return the number of attempts needed to guess correctly
      */
     public int playTestGame(String[] guesses) {
-        // TODO: Implement this method
-        // 1. Iterate through each guess
-        // 2. Evaluate the guess
-        // 3. If all bulls, return the number of attempts
-        // 4. If no correct guess, return the number of guesses
-        return 0;
+        if (guesses == null || guesses.length == 0) {
+            throw new IllegalArgumentException("No guesses provided.");
+        }
+
+        int attempts = 0;
+
+        for (String guess : guesses) {
+            attempts++;
+            int[] result = evaluateGuess(guess);
+            if (result[0] == 4) {
+                return attempts;
+            }
+        }
+
+        return attempts;
     }
 
-    /**
-     * Plays an interactive game with user input.
-     */
+
     public void play() {
-        // TODO: Implement this method
-        // 1. Create a scanner for user input
-        // 2. Loop until the user guesses correctly
-        // 3. Validate and evaluate each guess
-        // 4. Display the number of bulls and cows
-        // 5. Track the number of attempts
-        // 6. Display the final result
+        Scanner scanner = new Scanner(System.in);
+        int attempts = 0;
+        boolean guessed = false;
+
+        System.out.println("Welcome to Bulls and Cows!");
+        System.out.println("Try to guess the 4-digit number with no repeated digits.");
+
+        while (!guessed) {
+            System.out.print("Enter your guess: ");
+            String guess = scanner.nextLine();
+
+            try {
+                int[] result = evaluateGuess(guess);
+                attempts++;
+                System.out.printf("Bulls: %d, Cows: %d%n", result[0], result[1]);
+
+                if (result[0] == 4) {
+                    guessed = true;
+                    System.out.printf("Congratulations! You guessed the number in %d attempts.%n", attempts);
+                }
+            } catch (IllegalArgumentException e) {
+                System.out.println(e.getMessage());
+            }
+        }
+
+        scanner.close();
+    }
+
+
+    public static void main(String[] args) {
+        Ex6BullsAndCowsGame game = new Ex6BullsAndCowsGame();
+        game.play();
     }
 }

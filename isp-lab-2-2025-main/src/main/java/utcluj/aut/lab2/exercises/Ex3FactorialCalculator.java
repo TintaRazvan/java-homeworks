@@ -1,4 +1,7 @@
 package utcluj.aut.lab2.exercises;
+
+import java.util.Scanner;
+
 /**
  * Class for calculating factorials using recursive and non-recursive approaches.
  * Students should implement all methods to pass the unit tests.
@@ -14,10 +17,14 @@ public class Ex3FactorialCalculator {
      */
     public long recursiveFactorial(int n) {
         // TODO: Implement this method using recursion
-        // 1. Validate that n is not negative, throw IllegalArgumentException if it is
-        // 2. Implement the recursive algorithm for factorial
-        // 3. Remember the base case (0! = 1)
-        return 0;
+        if(n<0){
+            throw new ArithmeticException("Invalid input");
+        }
+
+        if(n==0){
+             return 1;}
+
+        return n*recursiveFactorial(n-1);
     }
 
     /**
@@ -29,11 +36,11 @@ public class Ex3FactorialCalculator {
      */
     public long nonRecursiveFactorial(int n) {
         // TODO: Implement this method using a loop (not recursion)
-        // 1. Validate that n is not negative, throw IllegalArgumentException if it is
-        // 2. Implement a loop-based algorithm for factorial
-        // 3. Remember the base case (0! = 1)
-        return 0;
-    }
+         if(n<0){
+            throw new ArithmeticException("Invalid input");}
+       long factorial = 1;
+            for(int i=1;i<=n;i++){}
+                return factorial;    }
 
     /**
      * Compares the execution time of both factorial methods.
@@ -43,14 +50,37 @@ public class Ex3FactorialCalculator {
      */
     public long[] compareExecutionTime(int n) {
         // TODO: Implement this method
-        // 1. Measure the execution time of recursiveFactorial
-        // 2. Measure the execution time of nonRecursiveFactorial
-        // 3. Return both times in an array
-        return null;
+        long startRecursive=System.nanoTime();
+        recursiveFactorial(n);
+        long endRecursive=System.nanoTime();
+        long startNonRecursive=System.nanoTime();
+        nonRecursiveFactorial(n);
+        long endNonRecursive=System.nanoTime();
+        long nonRecursiveTime=endNonRecursive - startNonRecursive;
+        return new long[] {recursiveTime, nonRecursiveTime};
+
+
+
+
     }
 
      public static void main(String[] args) {
         // TODO: Implement the main method
+         Ex3FactorialCalculator calculator = new Ex3FactorialCalculator();
+         Scanner scanner = new Scanner(System.in);
+         System.out.println("Enter the number of calculations you want to perform");
+         int n = scanner.nextInt();
+         if(n<0){
+             throw new ArithmeticException("Invalid input");
+
+         }
+         long recursiveFactorial=calculator.recursiveFactorial(n);
+         long nonRecursiveFactorial=calculator.nonRecursiveFactorial(n);
+         long[] times = calculator.compareExecutionTime(n);
+
+
+
+
         // 1. Create an instance of FactorialCalculator
         // 2. Read an integer input from the user
         // 3. Calculate the factorial using both recursive and non-recursive methods

@@ -1,116 +1,135 @@
 package utcluj.aut.lab2.exercises;
 
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
+import java.util.Scanner;
+
 /**
  * Application that manages student records using only Strings and arrays.
  * The program allows users to input student records, filter them by grade,
  * and sort them by different criteria.
- * Students should implement all methods to complete the exercise.
  */
 public class Ex4StudentRecordManager {
 
-    /**
-     * Main method that runs the application.
-     *
-     * @param args command line arguments (not used)
-     */
-    public void main(String[] args) {
-        // TODO: Implement this method
-        // 1. Create a scanner to read user input
-        // 2. Prompt the user to enter student records (name,age,grade) on separate lines
-        // 3. Read and store the records until the user indicates they're done
-        // 4. Allow the user to filter records by minimum grade
-        // 5. Allow the user to sort the filtered records
-        // 6. Display the filtered and sorted records
+    public static void main(String[] args) {
+        Scanner scanner = new Scanner(System.in);
+        List<String[]> records = new ArrayList<>();
+
+        System.out.println("Enter student records (name,age,grade). Type 'done' to finish:");
+        while (true) {
+            String input = scanner.nextLine();
+            if (input.equalsIgnoreCase("done")) break;
+            String[] record = parseStudentRecord(input);
+            if (record != null) {
+                records.add(record);
+            } else {
+                System.out.println("Invalid format. Try again.");
+            }
+        }
+
+        String[] options = getFilterAndSortOptions();
+        String[][] filtered = filterByGrade(records.toArray(new String[0][]), options[0]);
+        String[][] sorted = sortRecords(filtered, options[1], Boolean.parseBoolean(options[2]));
+
+        displayRecords(sorted);
     }
 
-    /**
-     * Parses a student record from a string in the format "name,age,grade".
-     *
-     * @param record the record string to parse
-     * @return a string array with [name, age, grade] or null if invalid format
-     */
     public static String[] parseStudentRecord(String record) {
-        // TODO: Implement this method
-        // 1. Split the record by commas
-        // 2. Validate that there are exactly 3 parts
-        // 3. Return a string array with [name, age, grade]
-        // 4. Return null or handle invalid formats appropriately
-        return null;
+        if (record == null || record.isEmpty()) {
+            return null;
+        }
+        String[] parts = record.split(",");
+        if (parts.length != 3) { // ✅ Corectat
+            return null;
+        }
+        if (!isInteger(parts[1].trim()) || !isInteger(parts[2].trim())) {
+            return null;
+        }
+        return new String[]{parts[0].trim(), parts[1].trim(), parts[2].trim()};
     }
 
-    /**
-     * Filters student records by a minimum grade threshold.
-     *
-     * @param records array of student records, each record is [name, age, grade]
-     * @param minGrade the minimum grade threshold as a string
-     * @return array of filtered student records
-     */
     public static String[][] filterByGrade(String[][] records, String minGrade) {
-        // TODO: Implement this method
-        // 1. Parse the minimum grade threshold to an integer
-        // 2. Count how many records meet the criteria
-        // 3. Create a new array of arrays to hold the filtered records
-        // 4. Add records with grade >= minGrade to the new array
-        // 5. Return the filtered records
-        return null;
+        if (!isInteger(minGrade)) {
+            return new String[0][];
+        }
+        int min = Integer.parseInt(minGrade);
+        int count = 0;
+
+        for (String[] record : records) {
+            if (Integer.parseInt(record[2]) >= min) {
+                count++;
+            }
+        }
+
+        String[][] filtered = new String[count][];
+        int index = 0;
+        for (String[] record : records) {
+            if (Integer.parseInt(record[2]) >= min) {
+                filtered[index++] = record;
+            }
+        }
+
+        return filtered;
     }
 
-    /**
-     * Sorts student records by the given criteria.
-     *
-     * @param records array of student records, each record is [name, age, grade]
-     * @param sortBy the sorting criteria ("name", "age", or "grade")
-     * @param ascending true for ascending order, false for descending
-     * @return a new array with sorted student records
-     */
     public static String[][] sortRecords(String[][] records, String sortBy, boolean ascending) {
-        // TODO: Implement this method
-        // 1. Create a copy of the records array to avoid modifying the original
-        // 2. Determine which index to sort by based on sortBy (0 for name, 1 for age, 2 for grade)
-        // 3. Implement a sorting algorithm (e.g., bubble sort) to sort the records
-        // 4. If ascending is false, reverse the sorting logic
-        // 5. Return the sorted array
-        return null;
+        if (records == null || records.length == 0) return records;
+
+        String[][] sorted = records.clone(); // ✅ Corectat
+
+        int index = switch (sortBy.toLowerCase()) {
+            case "name" -> 0;
+            case "age" -> 1;
+            case "grade" -> 2;
+            default -> -1;
+        };
+
+        if (index == -1) return sorted;
+
+        Arrays.sort(sorted, (a, b) -> {
+            int result;
+            if (index == 0) {
+                result = a[index].compareTo(b[index]);
+            } else {
+                result = Integer.parseInt(a[index]) - Integer.parseInt(b[index]);
+            }
+            return ascending ? result : -result;
+        });
+
+        return sorted;
     }
 
-    /**
-     * Displays student records in a formatted way.
-     *
-     * @param records array of student records to display
-     */
     public static void displayRecords(String[][] records) {
-        // TODO: Implement this method
-        // 1. Check if there are any records to display
-        // 2. Display a header for the output
-        // 3. Iterate through each record and format it for display
-        // 4. Display each record on a separate line
+        if (records == null || records.length == 0) {
+            System.out.println("No records to display.");
+            return;
+        }
+        System.out.printf("%-20s %-5s %-5s\n", "Name", "Age", "Grade");
+        System.out.println("-------------------------------");
+        for (String[] record : records) {
+            System.out.printf("%-20s %-5s %-5s\n", record[0], record[1], record[2]);
+        }
     }
 
-    /**
-     * Prompts for and reads user input for filtering and sorting options.
-     *
-     * @return a string array with [minGrade, sortBy, ascending]
-     */
     public static String[] getFilterAndSortOptions() {
-        // TODO: Implement this method
-        // 1. Create a scanner to read user input
-        // 2. Prompt the user for minimum grade threshold
-        // 3. Prompt the user for sorting criteria (name, age, or grade)
-        // 4. Prompt the user for sorting order (ascending or descending)
-        // 5. Return the options as a string array
-        return null;
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter minimum grade: ");
+        String minGrade = scanner.nextLine().trim();
+        System.out.print("Sort by (name, age, grade): ");
+        String sortBy = scanner.nextLine().trim();
+        System.out.print("Sort ascending? (true/false): ");
+        String ascending = scanner.nextLine().trim();
+
+        return new String[]{minGrade, sortBy, ascending};
     }
 
-    /**
-     * Checks if a string can be parsed as an integer.
-     *
-     * @param str the string to check
-     * @return true if the string is a valid integer, false otherwise
-     */
     public static boolean isInteger(String str) {
-        // TODO: Implement this method
-        // 1. Try to parse the string as an integer
-        // 2. Return true if successful, false if it causes an exception
-        return false;
+        try {
+            Integer.parseInt(str);
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
+        }
     }
 }
