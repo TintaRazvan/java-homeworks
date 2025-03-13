@@ -1,16 +1,19 @@
 package isp.lab3.exercise3;
 
+import java.util.Objects;
+
 public class Vehicle {
     private String model;
     private String type;
     private int speed;
     private char fuelType;
-
+    private static int num=0;
     public Vehicle(String model, String type, int speed, char fuelType) {
         this.model = model;
         this.type = type;
         this.speed = speed;
         this.fuelType = fuelType;
+        num++;
 
     }
     public String getModel() {
@@ -47,4 +50,21 @@ public class Vehicle {
                 ", fuelType=" + fuelType +
                 '}';
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Vehicle vehicle = (Vehicle) o;
+        return Objects.equals(model, vehicle.model) && Objects.equals(type, vehicle.type);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(model, type);
+    }
+
+    public static int getVehicleCount(){
+        return num;
+    }
+
 }
