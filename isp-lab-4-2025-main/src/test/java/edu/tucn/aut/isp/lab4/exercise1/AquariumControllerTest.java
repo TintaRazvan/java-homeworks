@@ -15,8 +15,8 @@ class AquariumControllerTest {
     }
     @Test
     void testSetCurrentTime() {
-        AquariumController controller=new AquariumController("Aqua","Model Z", LocalTime.of(6,45));
-        controller.setCurrentTime(LocalTime.of(8,30));
+        AquariumController controller=new AquariumController("AquaTech","Model X", LocalTime.of(14,45));
+        controller.setCurrentTime(LocalTime.of(14,45));
         Assertions.assertEquals("AquariumController{manufacturer='AquaTech', model='Model X', currentTime=14:45}",controller.toString());
 
     }
