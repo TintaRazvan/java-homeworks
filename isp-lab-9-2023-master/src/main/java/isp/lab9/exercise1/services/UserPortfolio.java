@@ -58,7 +58,7 @@ public class UserPortfolio extends AbstractTableModel {
         int quantity = shares.get(symbol);
         BigDecimal price = BigDecimal.ZERO;
         try {
-            price = StockMarketQueryService.getStockPriceStatic(symbol);
+            price=getStockPriceStatic(symbol);
         } catch (Exception ignored) {
         }
 
@@ -69,6 +69,9 @@ public class UserPortfolio extends AbstractTableModel {
             case 3 -> price.multiply(BigDecimal.valueOf(quantity));
             default -> null;
         };
+    }
+    public static BigDecimal getStockPriceStatic(String symbol) throws IOException {
+        return new StockMarketQueryService().getStockPrice(symbol);
     }
 
     @Override
